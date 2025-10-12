@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    name: "Lint and Test (Python ${{ matrix.python-version }})"
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: [ '3.9', '3.10', '3.11' ]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          # Ensure dev tools are present even if omitted locally
+          pip install black flake8 mypy pytest
+
+      - name: Lint (Black)
+        run: |
+          black --check .
+
+      - name: Lint (Flake8)
+        run: |
+          flake8 .
+
+      - name: Type check (mypy)
+        run: |
+          mypy src
+
+      - name: Sanity compile
+        run: |
+          python -m compileall -q src
+
+      - name: Run tests (pytest)
+        env:
+          # Ensure tests don’t print any secrets accidentally
+          CI: true
+        run: |
+          # Run all tests; pass when no tests are collected (exit code 5)
+          set -e
+          pytest -q || rc=$?
+          if [ "${rc:-0}" -eq 5 ]; then
+            echo "No tests collected; treating as pass."
+            exit 0
+          elif [ "${rc:-0}" -ne 0 ]; then
+            exit $rc
+          fi

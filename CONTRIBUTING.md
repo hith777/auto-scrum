@@ -1,6 +1,8 @@
-# Contributing to ClickUp Task Automation
+# Contributing to Auto Scrum
 
 Thank you for your interest in contributing! This document provides guidelines for contributing to the project.
+
+Note: This project uses a console script (auto-scrum).
 
 ## Code of Conduct
 
@@ -22,8 +24,8 @@ Thank you for your interest in contributing! This document provides guidelines f
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/clickup-task-automation.git
-cd clickup-task-automation
+git clone https://github.com/your-username/auto-scrum.git
+cd auto-scrum
 
 # Install dependencies
 pip install -r requirements.txt
@@ -120,25 +122,47 @@ def parse_csv(file_path: str) -> List[Dict[str, Any]]:
 
 ### Docstrings
 
-Use Google-style docstrings:
+Use Google-style docstrings for public functions and classes.
 
-```python
-def create_task(name: str, description: str = "") -> Dict[str, Any]:
-    """
-    Create a new task in ClickUp.
-    
-    Args:
-        name: Task name (required)
-        description: Task description (optional)
-        
-    Returns:
-        Created task data from ClickUp API
-        
-    Raises:
-        ValueError: If name is empty
-        APIError: If ClickUp API request fails
-    """
-    ...
+### Pre-PR: Local CI checklist (run before opening a PR)
+
+Run the same checks as CI locally. Prefer using the Makefile targets; or run the manual commands.
+
+Option A — with Make (recommended):
+
+```bash
+make install
+make dev
+make ci
+```
+
+Option B — manual commands (OS agnostic):
+
+```bash
+# Ensure dependencies and dev tools
+pip install -r requirements.txt
+
+# Format check (no changes written)
+python -m black --check .
+
+# Lint
+python -m flake8 .
+
+# Type check
+python -m mypy src
+
+# Byte-compile sources
+python -m compileall -q src
+
+# Tests (treat "no tests" as pass)
+python -m pytest -q || rc=$?; if [ "$rc" = "5" ]; then echo "No tests collected; treating as pass."; exit 0; elif [ -n "$rc" ] && [ "$rc" != "0" ]; then exit $rc; fi
+
+# Optional: secret scan (if gitleaks installed)
+# gitleaks detect --redact --no-banner
+
+# PR size check vs base (ensure small, focused PRs)
+git fetch origin main
+git diff --shortstat origin/main...HEAD
 ```
 
 ### Error Handling
@@ -234,6 +258,9 @@ def test_parse_simple_csv(tmp_path):
 - [ ] Code is formatted with Black
 - [ ] All tests pass
 - [ ] Type checking passes
+- [ ] Local CI checks ran clean (make ci or manual commands)
+- [ ] PR size reasonable vs base (avoid massive diffs)
+- [ ] Secret scan shows no leaks (optional locally; required in CI)
 - [ ] Documentation is updated
 - [ ] Commit messages are clear
 - [ ] No emojis in code or commits

@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "auto-scrum"
+version = "0.1.0"
+description = "Automate creating/verifying/reconciling ClickUp tasks from CSV/JSON/Markdown"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+
+[project.urls]
+Homepage = "https://github.com/shrikanthcodes/auto-scrum"
+Issues = "https://github.com/shrikanthcodes/auto-scrum/issues"
+
+[project.scripts]
+auto-scrum = "src.start:main"
+
+[tool.setuptools.packages.find]
+include = ["src", "src.*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+exclude = "(docs|examples|reports)/"
+
+[tool.flake8]
+max-line-length = 100
+extend-ignore = ["E203", "W503", "E501", "E402", "W293"]
+exclude = [
+	".git",
+	"__pycache__",
+	"dist",
+	"build",
+	"venv",
+	".venv",
+	"docs",
+	"examples",
+	"reports",
+]
+
+[tool.mypy]
+python_version = "3.11"
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
+exclude = "(docs|examples|reports)/"
+
+[[tool.mypy.overrides]]
+module = [
+	"src.*",
+]
+warn_return_any = false
+no_implicit_optional = false

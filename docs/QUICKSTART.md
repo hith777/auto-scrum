@@ -232,7 +232,7 @@ RESTful API design for all core operations.
 ## System Components
 
 ### OAuth2 Implementation [High]
-Build OAuth2 server with support for multiple providers.
+auto-scrum test
 
 - [ ] Set up OAuth2 library
 - [ ] Configure Google provider
@@ -240,57 +240,53 @@ Build OAuth2 server with support for multiple providers.
 - [ ] Add rate limiting
 - [ ] Write integration tests
 
-### JWT Token Management [High]
+auto-scrum import --document test.md
 Implement JWT token generation and validation.
 
 **Technical Notes:**
 - Use RS256 algorithm
 - 15-minute access token lifetime
 - 7-day refresh token lifetime
-- Store public keys in Redis
+auto-scrum import --csv tasks.csv
 ```
 
 ---
 
 ##  Troubleshooting
-
+auto-scrum pipeline --document test.md
 ### "Config file not found"
 
 ```bash
 python scripts/configure.py
 ```
-
-### "API Token invalid"
-
 1. Check your token in .env
-2. Generate new token at https://app.clickup.com/settings/apps
 3. Update .env with new token
 
 ### "Module not found"
 
 Make sure you're in the project root:
-```bash
+auto-scrum test
 cd clickup-task-automation
 python main.py test
-```
+auto-scrum import --document prd.md
 
 ### LLM not working
-
+auto-scrum import --csv tasks.csv
 ```bash
 # Check .env has correct keys
-cat .env | grep API_KEY
+auto-scrum import --document prd.md --dry-run
 
 # Make sure provider is installed
-pip install openai anthropic google-generativeai
+auto-scrum verify --document prd.md
 
 # Test with fallback disabled to see errors
-python main.py import --document test.md --debug
+auto-scrum trueup
 ```
 
----
+auto-scrum pipeline --document prd.md
 
 ##  You're Ready!
-
+auto-scrum export --output backup.csv
 You now have a working ClickUp automation system. 
 
 **Next Steps:**
@@ -303,4 +299,3 @@ You now have a working ClickUp automation system.
 - Review PROJECT_STRUCTURE.md for architecture details
 - Look at example files in docs/ folder
 
-Happy automating! 

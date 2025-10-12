@@ -1,6 +1,8 @@
-# Scrum Automation
+# Scrum Automation (auto-scrum)
 
 Automate your project backlog by converting structured documents (PRDs, TDDs), spreadsheets, or JSON into ClickUp tasks. Import once, verify completeness, and reconcile any discrepancies—all from the command line.
+
+Note: This project uses a console script (auto-scrum).
 
 ## What It Does
 
@@ -11,9 +13,9 @@ Automate your project backlog by converting structured documents (PRDs, TDDs), s
 
 ## Quick Start
 
-**Requirements:** Python 3.9+
+**Requirements:** Python 3.9+ (and optionally GNU Make for convenience)
 
-```powershell
+```bash
 # 1. Install dependencies
 pip install -r requirements.txt
 
@@ -21,41 +23,68 @@ pip install -r requirements.txt
 python scripts/configure.py
 
 # 3. Test connection
-python main.py test
+auto-scrum test
 
 # 4. Import from CSV
-python main.py import --csv examples/example_tasks.csv
+auto-scrum import --csv examples/example_tasks.csv
 
 # 5. Run full pipeline (import → verify → reconcile)
-python main.py pipeline --csv examples/example_tasks.csv
+auto-scrum pipeline --csv examples/example_tasks.csv
 ```
 
 ## Key Commands
 
-```powershell
+```bash
 # Import tasks
-python main.py import --csv FILE
-python main.py import --json FILE
-python main.py import --document FILE  # requires LLM setup
+auto-scrum import --csv FILE
+auto-scrum import --json FILE
+auto-scrum import --document FILE  # requires LLM setup
 
 # Verify what was imported
-python main.py verify --source FILE
+auto-scrum verify --source FILE
 
 # Fix missing tasks
-python main.py reconcile --report reports/verification_report.csv
+auto-scrum reconcile --report reports/verification_report.csv
 
 # All-in-one workflow
-python main.py pipeline --csv FILE
+auto-scrum pipeline --csv FILE
 ```
 
-Use `python main.py --help` for all options.
+Use `auto-scrum --help` for all options.
+
+## Local Development
+
+Set up dev tools and run the same checks as CI locally before opening a PR. Prefer using the Makefile targets (works on macOS/Linux/Windows with GNU Make), or run the equivalent Python commands.
+
+With Make:
+
+```bash
+make install
+make dev
+make ci
+```
+
+Without Make:
+
+```bash
+pip install -r requirements.txt
+pip install -r requirements-dev.txt
+python -m black --check .
+python -m flake8 .
+python -m mypy src
+python -m compileall -q src
+python -m pytest -q
+git fetch origin main; git diff --shortstat origin/main...HEAD
+```
+
+See the “Pre-PR: Local CI checklist” section in `CONTRIBUTING.md` for details and expected PASS output.
 
 ## Project Structure
 
 ```
-clickup-task-automation/
-├── main.py                 # CLI entry point
-├── scripts/                # Setup and auth helpers
+auto-scrum/
+├── Makefile                # Cross-platform dev tasks
+├── scripts/                # Setup helpers and docs
 ├── src/
 │   ├── clickup/           # ClickUp API integration
 │   ├── llm/               # LLM document parsing (optional)
@@ -100,7 +129,7 @@ MIT License — see `LICENSE` for details.
 
 ## Support
 
-- **Issues:** [GitHub Issues](https://github.com/shrikanthcodes/scrum-automation/issues)
+- **Issues:** [GitHub Issues](https://github.com/shrikanthcodes/auto-scrum/issues)
 - **Documentation:** See `docs/` directory
 - **Examples:** See `examples/` directory
 

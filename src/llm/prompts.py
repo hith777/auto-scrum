@@ -1,12 +1,12 @@
 """Prompt templates for LLM document processing"""
 
-from typing import Dict, Any
+from typing import Dict
 
 
 class PromptTemplates:
     """Collection of prompt templates for document processing."""
-    
-    DOCUMENT_ANALYSIS_SYSTEM = """You are an expert technical project manager and analyst. 
+
+    DOCUMENT_ANALYSIS_SYSTEM = """You are an expert technical project manager and analyst.
 Your job is to analyze technical documents (PRDs, FRDs, TDDs) and extract structured task information.
 
 You excel at:
@@ -15,7 +15,7 @@ You excel at:
 - Assessing task priorities and effort
 - Breaking down complex work into actionable items
 - Identifying acceptance criteria and requirements"""
-    
+
     DOCUMENT_TO_TASKS = """Analyze the following document and extract all tasks, features, and work items.
 
 Document Type: {doc_type}
@@ -71,7 +71,7 @@ Guidelines:
 8. Break down complex items into subtasks
 
 Return ONLY valid JSON, no additional text."""
-    
+
     TASK_ENRICHMENT = """Enhance the following task with more detailed information suitable for a ClickUp ticket.
 
 Task: {task_name}
@@ -87,7 +87,7 @@ Provide an enhanced task description that includes:
 6. Estimated effort and complexity
 
 Return ONLY the enhanced description text, no additional formatting."""
-    
+
     TASK_BREAKDOWN = """Break down the following high-level task into smaller, actionable subtasks.
 
 Task: {task_name}
@@ -109,7 +109,7 @@ Guidelines:
 - Include setup, implementation, testing, and documentation as applicable
 
 Return ONLY valid JSON array, no additional text."""
-    
+
     DEPENDENCY_ANALYSIS = """Analyze the following list of tasks and identify dependencies between them.
 
 Tasks:
@@ -127,7 +127,7 @@ Consider:
 - Logical workflow dependencies
 
 Return ONLY valid JSON, no additional text."""
-    
+
     PRIORITY_ASSESSMENT = """Assess the priority of the following task in the context of the project.
 
 Task: {task_name}
@@ -143,90 +143,90 @@ Respond with a JSON object:
 }}
 
 Return ONLY valid JSON, no additional text."""
-    
+
     @classmethod
     def format_document_analysis(cls, doc_type: str, content: str) -> Dict[str, str]:
         """
         Format prompt for document analysis.
-        
+
         Args:
             doc_type: Type of document (PRD, FRD, TDD)
             content: Document content
-            
+
         Returns:
             Dict with system and user prompts
         """
         return {
             "system": cls.DOCUMENT_ANALYSIS_SYSTEM,
-            "user": cls.DOCUMENT_TO_TASKS.format(doc_type=doc_type, content=content)
+            "user": cls.DOCUMENT_TO_TASKS.format(doc_type=doc_type, content=content),
         }
-    
+
     @classmethod
     def format_task_enrichment(cls, task_name: str, description: str, context: str = "") -> str:
         """
         Format prompt for task enrichment.
-        
+
         Args:
             task_name: Name of the task
             description: Current description
             context: Additional context
-            
+
         Returns:
             Formatted prompt
         """
         return cls.TASK_ENRICHMENT.format(
             task_name=task_name,
             description=description,
-            context=context or "No additional context provided"
+            context=context or "No additional context provided",
         )
-    
+
     @classmethod
     def format_task_breakdown(cls, task_name: str, description: str, context: str = "") -> str:
         """
         Format prompt for breaking down tasks.
-        
+
         Args:
             task_name: Name of the task
             description: Task description
             context: Additional context
-            
+
         Returns:
             Formatted prompt
         """
         return cls.TASK_BREAKDOWN.format(
             task_name=task_name,
             description=description,
-            context=context or "No additional context provided"
+            context=context or "No additional context provided",
         )
-    
+
     @classmethod
     def format_dependency_analysis(cls, tasks: str) -> str:
         """
         Format prompt for dependency analysis.
-        
+
         Args:
             tasks: String representation of tasks
-            
+
         Returns:
             Formatted prompt
         """
         return cls.DEPENDENCY_ANALYSIS.format(tasks=tasks)
-    
+
     @classmethod
     def format_priority_assessment(cls, task_name: str, description: str, context: str = "") -> str:
         """
         Format prompt for priority assessment.
-        
+
         Args:
             task_name: Name of the task
             description: Task description
             context: Project context
-            
+
         Returns:
             Formatted prompt
         """
         return cls.PRIORITY_ASSESSMENT.format(
             task_name=task_name,
             description=description,
-            context=context or "No additional context provided"
+            context=context or "No additional context provided",
         )
