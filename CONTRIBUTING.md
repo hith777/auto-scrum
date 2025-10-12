@@ -37,85 +37,67 @@ python scripts/configure.py
 
 ## Development Workflow
 
-### 1. Create a Branch
+All work must be done in a branch; direct pushes to `main` are disabled.
+
+### 1. Branching
+
+Branch names must start with a keyword:
+- `feat`: New feature
+- `fix`: Bug fix
+- `docs`: Documentation changes
+- `test`: Adding or refactoring tests
+- `chore`: Build/tool changes
+- `refactor`: Code restructuring
+- `style`: Code style changes
 
 ```bash
-# Create a feature branch
-git checkout -b feature/your-feature-name
+# Feature branch
+git checkout -b feat/your-feature-name
 
-# Or a bugfix branch
-git checkout -b fix/bug-description
+# Bugfix branch
+git checkout -b fix/your-bug-fix
 ```
 
-### 2. Make Changes
+### 2. Committing
 
-Follow these guidelines:
-
-- **Code Style**: Use Black for formatting
-- **Type Hints**: Add type hints to all functions
-- **Documentation**: Update docstrings and README
-- **Tests**: Add tests for new functionality
-- **No Emojis**: Keep code professional
-
-### 3. Format and Lint
+Commit messages must follow the [Conventional Commits](https://www.conventionalcommits.org/) standard.
 
 ```bash
-# Format code
+# Stage and commit changes
+git add .
+git commit -m "feat: add support for markdown tables"
+```
+
+### 3. Code Quality
+
+Before pushing, ensure your code is formatted and passes all checks.
+
+```bash
+# Format, lint, and type-check
 black src/
-
-# Check linting
 flake8 src/
-
-# Type checking
 mypy src/
 ```
 
-### 4. Run Tests
+### 4. Testing
+
+All changes must be tested.
 
 ```bash
 # Run all tests
 pytest
-
-# Run with coverage
-pytest --cov=src --cov-report=html
-
-# Run specific test file
-pytest tests/test_parsers.py
 ```
 
-### 5. Commit Changes
+### 5. Create a Pull Request
+
+Push your branch and open a pull request. Keep pull requests small and focused on a single issue. Break larger features into smaller, incremental PRs for easier review.
 
 ```bash
-# Stage changes
-git add .
-
-# Commit with descriptive message
-git commit -m "feat: add support for markdown tables in PRD parser"
-
-# Or for bug fixes
-git commit -m "fix: handle empty CSV files gracefully"
+# Push your branch
+git push origin feat/your-feature-name
 ```
 
-Use conventional commit messages:
-- `feat:` - New feature
-- `fix:` - Bug fix
-- `docs:` - Documentation changes
-- `test:` - Test additions or changes
-- `refactor:` - Code refactoring
-- `chore:` - Maintenance tasks
-
-### 6. Push and Create Pull Request
-
-```bash
-# Push to your fork
-git push origin feature/your-feature-name
-```
-
-Then create a Pull Request on GitHub with:
-- Clear description of changes
-- Link to any related issues
-- Screenshots if UI changes
-- Test results
+Fill out the pull request template on GitHub, providing a clear description of your changes.
 
 ## Code Standards
 
