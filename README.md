@@ -68,7 +68,6 @@ Without Make:
 
 ```bash
 pip install -r requirements.txt
-pip install -r requirements-dev.txt
 python -m black --check .
 python -m flake8 .
 python -m mypy src

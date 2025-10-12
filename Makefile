@@ -19,7 +19,8 @@ install:
 	$(PIP) install -r requirements.txt
 
 dev:
-	$(PIP) install -r requirements-dev.txt
+	# Dev tools are pinned in requirements.txt
+	$(PIP) install -r requirements.txt
 
 format:
 	$(PYTHON) -m black .

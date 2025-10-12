@@ -22,7 +22,7 @@ include = ["src", "src.*"]
 
 [tool.black]
 line-length = 100
-target-version = ["py311"]
+target-version = ["py39"]
 exclude = "(docs|examples|reports)/"
 
 [tool.flake8]
@@ -41,7 +41,7 @@ exclude = [
 ]
 
 [tool.mypy]
-python_version = "3.11"
+python_version = "3.9"
 warn_unused_configs = true
 disallow_untyped_defs = false
 ignore_missing_imports = true
