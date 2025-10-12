@@ -1,0 +1,341 @@
+{
+  "folders": [
+    {
+      "name": "Development",
+      "lists": [
+        {
+          "name": "Backend",
+          "tasks": [
+            {
+              "name": "User Authentication API",
+              "description": "Implement JWT-based authentication system with refresh token support",
+              "priority": "urgent",
+              "status": "not started",
+              "tags": ["backend", "security", "authentication"],
+              "assignee": "john.doe@example.com",
+              "due_date": "2025-11-01",
+              "dependencies": [],
+              "acceptance_criteria": [
+                "JWT tokens generated correctly",
+                "Refresh token rotation implemented",
+                "Unit tests passing with >90% coverage",
+                "Rate limiting configured"
+              ],
+              "subtasks": [
+                {
+                  "name": "Set up JWT library",
+                  "status": "not started"
+                },
+                {
+                  "name": "Implement token generation",
+                  "status": "not started"
+                },
+                {
+                  "name": "Add refresh token logic",
+                  "status": "not started"
+                },
+                {
+                  "name": "Write security tests",
+                  "status": "not started"
+                }
+              ]
+            },
+            {
+              "name": "Database Schema Design",
+              "description": "Design and create PostgreSQL schema for all entities including users, products, orders",
+              "priority": "high",
+              "status": "in progress",
+              "tags": ["backend", "database", "postgresql"],
+              "assignee": "jane.smith@example.com",
+              "due_date": "2025-10-25",
+              "dependencies": [],
+              "acceptance_criteria": [
+                "ER diagram approved by architects",
+                "Migration scripts created and tested",
+                "Indexes optimized for common queries",
+                "Database normalization verified"
+              ]
+            },
+            {
+              "name": "RESTful API Endpoints",
+              "description": "Create CRUD endpoints for all resources with proper validation and error handling",
+              "priority": "high",
+              "status": "not started",
+              "tags": ["backend", "api", "rest"],
+              "assignee": "john.doe@example.com",
+              "due_date": "2025-11-05",
+              "dependencies": ["User Authentication API", "Database Schema Design"],
+              "acceptance_criteria": [
+                "All endpoints documented in OpenAPI spec",
+                "Request validation working",
+                "Error handling consistent",
+                "Integration tests passing"
+              ]
+            },
+            {
+              "name": "Email Service Integration",
+              "description": "Integrate SendGrid for transactional emails (welcome, password reset, notifications)",
+              "priority": "medium",
+              "status": "not started",
+              "tags": ["backend", "integration", "email"],
+              "assignee": "alice.brown@example.com",
+              "due_date": "2025-11-10",
+              "dependencies": ["User Authentication API"],
+              "acceptance_criteria": [
+                "Welcome emails sent on registration",
+                "Password reset emails working",
+                "Email templates designed and approved",
+                "Bounce handling implemented"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Frontend",
+          "tasks": [
+            {
+              "name": "React App Setup",
+              "description": "Initialize React application with TypeScript, Vite, and TailwindCSS",
+              "priority": "high",
+              "status": "completed",
+              "tags": ["frontend", "setup", "react"],
+              "assignee": "sarah.johnson@example.com",
+              "due_date": "2025-10-20",
+              "dependencies": [],
+              "acceptance_criteria": [
+                "Project builds successfully",
+                "ESLint and Prettier configured",
+                "Development server running",
+                "TypeScript strict mode enabled"
+              ]
+            },
+            {
+              "name": "Component Library",
+              "description": "Build reusable component library with Storybook for documentation",
+              "priority": "high",
+              "status": "in progress",
+              "tags": ["frontend", "components", "storybook"],
+              "assignee": "sarah.johnson@example.com",
+              "due_date": "2025-10-30",
+              "dependencies": ["React App Setup"],
+              "acceptance_criteria": [
+                "20+ reusable components created",
+                "Storybook deployed and accessible",
+                "Component documentation complete",
+                "Accessibility standards met (WCAG 2.1)"
+              ],
+              "subtasks": [
+                {
+                  "name": "Create Button components",
+                  "status": "completed"
+                },
+                {
+                  "name": "Create Input components",
+                  "status": "in progress"
+                },
+                {
+                  "name": "Create Modal components",
+                  "status": "not started"
+                },
+                {
+                  "name": "Create Card components",
+                  "status": "not started"
+                }
+              ]
+            },
+            {
+              "name": "Authentication Pages",
+              "description": "Create login, registration, and password reset pages with form validation",
+              "priority": "high",
+              "status": "not started",
+              "tags": ["frontend", "auth", "forms"],
+              "assignee": "mike.davis@example.com",
+              "due_date": "2025-11-05",
+              "dependencies": ["Component Library", "User Authentication API"],
+              "acceptance_criteria": [
+                "Login page functional with validation",
+                "Registration page with email verification",
+                "Password reset flow working",
+                "Error handling user-friendly"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Testing",
+      "lists": [
+        {
+          "name": "QA",
+          "tasks": [
+            {
+              "name": "Test Plan Documentation",
+              "description": "Create comprehensive test plan covering all features and edge cases",
+              "priority": "high",
+              "status": "not started",
+              "tags": ["testing", "documentation", "qa"],
+              "assignee": "david.lee@example.com",
+              "due_date": "2025-10-28",
+              "dependencies": [],
+              "acceptance_criteria": [
+                "All test cases documented",
+                "Test coverage map created",
+                "Risk analysis complete",
+                "Stakeholder approval received"
+              ]
+            },
+            {
+              "name": "Automated Test Suite",
+              "description": "Build comprehensive Cypress E2E test suite for critical user flows",
+              "priority": "high",
+              "status": "not started",
+              "tags": ["testing", "automation", "cypress"],
+              "assignee": "david.lee@example.com",
+              "due_date": "2025-11-15",
+              "dependencies": ["Authentication Pages", "Component Library"],
+              "acceptance_criteria": [
+                "E2E tests covering critical paths",
+                "CI integration working",
+                "Test reports generated",
+                "Flaky tests < 5%"
+              ]
+            },
+            {
+              "name": "Performance Testing",
+              "description": "Conduct load testing with JMeter to ensure system can handle expected load",
+              "priority": "medium",
+              "status": "not started",
+              "tags": ["testing", "performance", "jmeter"],
+              "assignee": "linda.chen@example.com",
+              "due_date": "2025-11-20",
+              "dependencies": ["RESTful API Endpoints"],
+              "acceptance_criteria": [
+                "Load test results documented",
+                "System handles 1000 concurrent users",
+                "Response time < 200ms for 95th percentile",
+                "Bottlenecks identified and documented"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DevOps",
+      "lists": [
+        {
+          "name": "Infrastructure",
+          "tasks": [
+            {
+              "name": "AWS Infrastructure Setup",
+              "description": "Set up production AWS environment with VPC, EC2, RDS, and S3",
+              "priority": "critical",
+              "status": "in progress",
+              "tags": ["devops", "infrastructure", "aws"],
+              "assignee": "chris.anderson@example.com",
+              "due_date": "2025-10-30",
+              "dependencies": [],
+              "acceptance_criteria": [
+                "VPC configured with public/private subnets",
+                "EC2 instances provisioned and secured",
+                "RDS PostgreSQL database created",
+                "S3 buckets configured with lifecycle policies"
+              ]
+            },
+            {
+              "name": "CI/CD Pipeline",
+              "description": "Configure GitHub Actions for automated testing and deployment",
+              "priority": "high",
+              "status": "not started",
+              "tags": ["devops", "automation", "github-actions"],
+              "assignee": "chris.anderson@example.com",
+              "due_date": "2025-11-05",
+              "dependencies": ["AWS Infrastructure Setup"],
+              "acceptance_criteria": [
+                "Pipeline runs on every commit",
+                "Automated tests integrated",
+                "Blue-green deployment working",
+                "Rollback procedure tested"
+              ]
+            },
+            {
+              "name": "Monitoring Setup",
+              "description": "Configure comprehensive monitoring with CloudWatch and Datadog",
+              "priority": "high",
+              "status": "not started",
+              "tags": ["devops", "monitoring", "observability"],
+              "assignee": "chris.anderson@example.com",
+              "due_date": "2025-11-10",
+              "dependencies": ["AWS Infrastructure Setup"],
+              "acceptance_criteria": [
+                "Dashboards created for key metrics",
+                "Alerts configured for critical issues",
+                "Log aggregation working",
+                "On-call rotation setup"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Design",
+      "lists": [
+        {
+          "name": "UI/UX",
+          "tasks": [
+            {
+              "name": "Wireframes",
+              "description": "Create wireframes for all major screens and user flows",
+              "priority": "high",
+              "status": "completed",
+              "tags": ["design", "wireframes", "figma"],
+              "assignee": "jessica.taylor@example.com",
+              "due_date": "2025-10-15",
+              "dependencies": [],
+              "acceptance_criteria": [
+                "All screens wireframed",
+                "User flows documented",
+                "Stakeholder approval received",
+                "Figma file organized and shared"
+              ]
+            },
+            {
+              "name": "High-Fidelity Mockups",
+              "description": "Design high-fidelity mockups in Figma with design system",
+              "priority": "high",
+              "status": "in progress",
+              "tags": ["design", "mockups", "design-system"],
+              "assignee": "jessica.taylor@example.com",
+              "due_date": "2025-10-25",
+              "dependencies": ["Wireframes"],
+              "acceptance_criteria": [
+                "Mockups complete for all screens",
+                "Design system defined and documented",
+                "Color palette and typography approved",
+                "Dark mode designs included"
+              ]
+            },
+            {
+              "name": "Usability Testing",
+              "description": "Conduct usability testing with 10+ users to validate designs",
+              "priority": "medium",
+              "status": "not started",
+              "tags": ["design", "usability", "user-testing"],
+              "assignee": "alex.rodriguez@example.com",
+              "due_date": "2025-11-08",
+              "dependencies": ["High-Fidelity Mockups"],
+              "acceptance_criteria": [
+                "10+ users tested",
+                "Findings documented",
+                "Design iterations completed",
+                "User satisfaction score > 4/5"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
