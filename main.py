@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 # Import and run main from src
-from src.main import main
+from src.start import main
 
 if __name__ == '__main__':
     sys.exit(main())

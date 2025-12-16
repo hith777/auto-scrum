@@ -122,6 +122,8 @@ class LLMClient:
             max_tokens=self.max_tokens
         )
         
+        if not hasattr(response, 'choices') or not response.choices:
+            raise ValueError("OpenAI response has no choices")
         return response.choices[0].message.content
     
     def _complete_anthropic(self, prompt: str, system_prompt: Optional[str] = None) -> str:
@@ -136,6 +138,8 @@ class LLMClient:
             ]
         )
         
+        if not hasattr(message, 'content') or not message.content:
+            raise ValueError("Anthropic response has no content")
         return message.content[0].text
     
     def _complete_gemini(self, prompt: str, system_prompt: Optional[str] = None) -> str:
@@ -153,6 +157,8 @@ class LLMClient:
             }
         )
         
+        if not hasattr(response, 'text'):
+            raise ValueError("Gemini response has no text attribute")
         return response.text
     
     def chat(self, messages: List[Dict[str, str]]) -> str:
@@ -177,6 +183,8 @@ class LLMClient:
                     temperature=self.temperature,
                     max_tokens=self.max_tokens
                 )
+                if not hasattr(response, 'choices') or not response.choices:
+                    raise ValueError("OpenAI chat response has no choices")
                 return response.choices[0].message.content
             
             elif self.provider == 'anthropic':
@@ -200,6 +208,8 @@ class LLMClient:
                     messages=anthropic_messages
                 )
                 
+                if not hasattr(message, 'content') or not message.content:
+                    raise ValueError("Anthropic chat response has no content")
                 return message.content[0].text
             
             elif self.provider == 'gemini':
@@ -222,6 +232,8 @@ class LLMClient:
                         )
                 
                 if response:
+                    if not hasattr(response, 'text'):
+                        raise ValueError("Gemini chat response has no text attribute")
                     return response.text
                 return ""
             else:

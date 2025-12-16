@@ -35,6 +35,7 @@ def test_api_token(token):
 def get_teams(token):
     """Get available teams"""
     import requests
+    import json
     
     headers = {"Authorization": token}
     try:
@@ -43,8 +44,13 @@ def get_teams(token):
             headers=headers
         )
         if response.status_code == 200:
-            return response.json().get("teams", [])
-    except:
+            try:
+                return response.json().get("teams", [])
+            except (ValueError, json.JSONDecodeError) as e:
+                logger.warning(f" Failed to parse teams response: {e}")
+                return []
+    except Exception as e:
+        logger.warning(f" Failed to get teams: {e}")
         pass
     return []
 
@@ -52,6 +58,7 @@ def get_teams(token):
 def get_spaces(token, team_id):
     """Get available spaces for a team"""
     import requests
+    import json
     
     headers = {"Authorization": token}
     try:
@@ -60,8 +67,13 @@ def get_spaces(token, team_id):
             headers=headers
         )
         if response.status_code == 200:
-            return response.json().get("spaces", [])
-    except:
+            try:
+                return response.json().get("spaces", [])
+            except (ValueError, json.JSONDecodeError) as e:
+                logger.warning(f" Failed to parse spaces response: {e}")
+                return []
+    except Exception as e:
+        logger.warning(f" Failed to get spaces: {e}")
         pass
     return []
 

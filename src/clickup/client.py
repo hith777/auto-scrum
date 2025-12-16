@@ -75,7 +75,11 @@ class ClickUpClient:
                     )
                     return None
                 
-                return response.json() if response.text else {}
+                try:
+                    return response.json() if response.text else {}
+                except ValueError as e:
+                    logger.error(f" Failed to parse JSON response: {e}")
+                    return None
             
             except requests.RequestException as e:
                 logger.error(f" Request failed: {e}")
